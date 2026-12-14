@@ -16,7 +16,7 @@ jobs:
             [ -z "$k" ] && continue
             [ -s "img/$k.jpg" ] && continue
             curl -sfL -A "bmw5-fan-page/1.0 (https://github.com/omar7abdulaziz/bmw)" -o "img/$k.jpg" "https://commons.wikimedia.org/wiki/Special:FilePath/$f?width=1920" || echo "failed $k"
-            sleep 2
+            sleep 1
           done < images.txt
           ls -la img
       - name: Commit images
