@@ -1,0 +1,26 @@
+name: Fetch high-resolution originals
+on:
+  push:
+    paths: [hi.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p src
+          while read -r k f; do
+            [ -z "$k" ] && continue
+            [ -s "src/$k.jpg" ] && continue
+            curl -sfL -A "bmw5-fan-page/1.0 (https://github.com/omar7abdulaziz/BMW)" -o "src/$k.jpg" "https://commons.wikimedia.org/wiki/Special:FilePath/$f?width=3840" || echo "failed $k"
+            sleep 1
+          done < hi.txt
+          ls -la src
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src
+          git diff --cached --quiet || (git commit -m "Add high-resolution sources" && git push)
