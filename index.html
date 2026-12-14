@@ -68,14 +68,16 @@ img.ph{background:linear-gradient(135deg,#141922,#0a0c10)}
 #hero .credit{bottom:14px;inset-inline-end:16px}
 </style>
 <section id="hero">
-  <div class="img"><img class="ph" src="img/hero_studio.jpg" alt="BMW الفئة الخامسة G60 520i" fetchpriority="high"></div>
+  <div class="glow" id="glow"></div><div class="floor"></div>
+  <img class="car" id="hcar" src="img/hero_car.webp" alt="BMW M5 (G90) بلون رمادي مطفي" fetchpriority="high">
   <div class="shade"></div><div class="sweep"></div>
   <div class="wrap copy">
     <span class="lat rv">THE 5</span>
     <h1><span class="ln"><span>الفئة</span></span><span class="ln"><span>الخامسة</span></span></h1>
     <p class="rv">ثمانية أجيال منذ ١٩٧٢. من أول سيارة حملت تسمية «Series» عند BMW، إلى جيل يجمع البنزين والهجين والكهربائي تحت اسم واحد.</p>
+    <div class="lights rv" role="group" aria-label="إضاءة الاستوديو"><span>لوّن إضاءة الاستوديو</span><button type="button" style="--c:#1c69d4" aria-pressed="true" aria-label="أزرق"></button><button type="button" style="--c:#e8eef8" aria-pressed="false" aria-label="أبيض"></button><button type="button" style="--c:#e0262b" aria-pressed="false" aria-label="أحمر"></button><button type="button" style="--c:#f08a24" aria-pressed="false" aria-label="برتقالي"></button><button type="button" style="--c:#7a4dff" aria-pressed="false" aria-label="بنفسجي"></button></div>
   </div>
-  <span class="credit">Photo: Alexander-93 · CC BY-SA 4.0 · edited</span>
+  <span class="credit">Photo: Damian B Oh · CC BY-SA 4.0 · edited</span>
   <div class="scroll"></div>
 </section>
 
@@ -154,7 +156,7 @@ img.ph{background:linear-gradient(135deg,#141922,#0a0c10)}
   <span class="eyebrow rv">الجيل الثامن · G60</span><h2 class="rv">أكبر، وأذكى، وكهربائي لأول مرة</h2>
   <p class="lead rv">كُشف عنه في ٢٤ مايو ٢٠٢٣ وبدأ بيعه في أكتوبر من العام نفسه. وهو أول فئة خامسة تقدّم نسخة كهربائية بالكامل باسم i5.</p>
   <div class="split">
-    <div class="frame rv" data-par><img class="ph" loading="lazy" src="img/detail.jpg" alt="الواجهة الأمامية لـ BMW G60"><div class="glint"></div><span class="credit">Photo: Alexander-93 · CC BY-SA 4.0 · edited</span></div>
+    <div class="frame rv" data-par><img class="ph" loading="lazy" src="img/fz10.jpg" alt="الواجهة الأمامية لـ BMW M5 تحت أضواء المعرض"><div class="glint"></div><span class="credit">Photo: Damian B Oh · CC BY-SA 4.0</span></div>
     <div class="specs">
       <div class="spec rv"><small>المنصة</small><b>CLAR</b><p>نسخة محدّثة من معمارية BMW للعنقود.</p></div>
       <div class="spec rv"><small>نظام المعلومات</small><b class="num">iDrive 8.5</b><p>أول BMW تستخدم هذا الإصدار المبني على نظام Linux.</p></div>
@@ -167,6 +169,43 @@ img.ph{background:linear-gradient(135deg,#141922,#0a0c10)}
     <div class="gw"><small>العرض</small><div class="bar"><i data-w="35"></i></div><b><span class="num">+35</span> مم</b></div>
     <div class="gw"><small>الارتفاع</small><div class="bar"><i data-w="24"></i></div><b><span class="num">+24</span> مم</b></div>
   </div>
+</div></section>
+
+<!-- ===== WALKAROUND ===== -->
+<style>
+#walk{background:#050609}
+.walk{position:relative;margin-top:36px;aspect-ratio:1600/850;max-height:78vh;margin-inline:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.walk:active{cursor:grabbing}
+.walk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;will-change:opacity,transform}
+.whint{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font:600 13px var(--a);color:#c3ccd8;display:flex;gap:10px;align-items:center;animation:wh 2.4s ease-in-out infinite}
+@keyframes wh{50%{transform:translateX(calc(-50% + 14px))}}
+.wbar{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.wbar button{all:unset;cursor:pointer;font:600 13px var(--a);padding:9px 14px;border:1px solid #ffffff22;border-radius:3px;color:#c3ccd8;transition:all .3s}
+.wbar button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+<section id="walk" class="pad"><div class="wrap">
+  <span class="eyebrow rv">جولة حول السيارة</span><h2 class="rv">لُف حول M5</h2>
+  <p class="lead rv">اسحب السيارة يميناً ويساراً لتتنقل بين زواياها. M5 من الجيل الحالي بلون رمادي مطفي.</p>
+  <div class="walk rv" id="walkbox"><img src="img/walk1.jpg" alt="M5 من الأمام"><img src="img/walk2.jpg" alt="M5 من الأمام بزاوية"><img src="img/walk3.jpg" alt="M5 من الجانب الأمامي"><img src="img/walk4.jpg" alt="M5 من الخلف بزاوية"><div class="whint">⟵ اسحب ⟶</div></div>
+  <div class="wbar rv" id="wbar"><button type="button">الأمام</button><button type="button">زاوية أمامية</button><button type="button">جانب أمامي</button><button type="button">الخلف</button></div>
+</div></section>
+
+<!-- ===== COMPARE E12 vs G60 ===== -->
+<style>
+#compare{background:#050609;padding-top:0}
+.cmp{position:relative;margin-top:36px;aspect-ratio:16/9;overflow:hidden;border-radius:3px;--x:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;transform:translateX(-1px)}
+.cmp .h i{position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:var(--blue);transform:translate(-50%,-50%);box-shadow:0 0 0 6px #1c69d455}
+.cmp .h i::before{content:"⟷";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 18px var(--d)}
+.cmp .lb{position:absolute;top:16px;font:800 13px var(--d);letter-spacing:.12em;background:#000b;padding:7px 11px;border-radius:3px;direction:ltr}
+.cmp .l1{left:16px}.cmp .l2{right:16px}
+</style>
+<section id="compare" class="pad"><div class="wrap">
+  <span class="eyebrow rv">٥١ سنة بين صورتين</span><h2 class="rv">من E12 إلى G60</h2>
+  <p class="lead rv">اسحب الخط لتقارن أول فئة خامسة بالجيل الحالي.</p>
+  <div class="cmp rv" id="cmp"><img src="img/g60.jpg" alt="BMW G60" style="object-position:50% 72%"><div class="a"><img src="img/e12.jpg" alt="BMW E12" style="object-position:30% 88%"></div><div class="h"><i></i></div><span class="lb l1">1972 · E12</span><span class="lb l2">2023 · G60</span></div>
 </div></section>
 
 <!-- ===== POWER ===== -->
@@ -224,7 +263,7 @@ img.ph{background:linear-gradient(135deg,#141922,#0a0c10)}
   <span class="eyebrow rv">من ٠ إلى ١٠٠ كم/س</span><h2 class="rv">سباق بالزمن الحقيقي</h2>
   <p class="lead rv">أربع نسخ من الجيل الحالي تنطلق معاً، وكل واحدة تصل إلى ١٠٠ كم/س بزمنها الرسمي. اضغط وانطلق.</p>
   <div class="arena rv" id="arena" dir="ltr"><div class="finish"></div></div>
-  <div class="rctl rv"><button id="go" type="button">انطلق</button><div class="speedo"><b class="num" id="kmh">0</b><span>كم/س · أسرع سيارة</span></div><span class="num" id="clock">0.00s</span></div>
+  <div class="rctl rv"><button id="go" type="button">انطلق</button><div class="speedo"><svg class="sg" viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64 A50 50 0 0 1 110 64" fill="none" stroke="#ffffff1f" stroke-width="7" stroke-linecap="round"/><path id="sarc" d="M10 64 A50 50 0 0 1 110 64" fill="none" stroke="#1c69d4" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/><line id="sn" x1="60" y1="64" x2="60" y2="22" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><b class="num" id="kmh">0</b><span>كم/س · أسرع سيارة</span></div><span class="num" id="clock">0.00s</span></div>
   <p class="note rv">الأزمنة حسب بيانات BMW الرسمية. السباق محاكاة بصرية بتسارع منتظم، وليس تسجيلاً لسباق فعلي.</p>
 </div></section>
 
@@ -262,6 +301,20 @@ img.ph{background:linear-gradient(135deg,#141922,#0a0c10)}
       </div>
 </div></section>
 
+<!-- ===== NIGHT TORCH ===== -->
+<style>
+#night{height:100vh;min-height:560px;overflow:hidden;cursor:none;background:#000}
+#night img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#night .dark{position:absolute;inset:0;background:radial-gradient(circle var(--r,230px) at var(--x,50%) var(--y,55%),#0000 0,#000000a0 45%,#000 100%);transition:--r .3s}
+#night .copy{position:relative;padding-top:12vh;pointer-events:none}
+#night .ring{position:absolute;width:24px;height:24px;border:2px solid #fff;border-radius:50%;left:var(--x,50%);top:var(--y,55%);transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 30px #5fb4ff}
+#night .credit{bottom:14px;left:14px}
+</style>
+<section id="night"><img src="img/fz9.jpg" alt="BMW M5 في معرض مظلم"><div class="dark"></div><div class="ring"></div>
+  <div class="wrap copy"><span class="eyebrow">في الظلام</span><h2 style="color:#fff">حرّك الضوء</h2><p class="lead">مرّر المؤشر لتكشف M5 تحت أضواء المعرض.</p></div>
+  <span class="credit">Photo: Damian B Oh · CC BY-SA 4.0</span>
+</section>
+
 <!-- ===== M5 ===== -->
 <style>
 #m5{min-height:100vh;display:flex;align-items:center;overflow:hidden}
@@ -276,14 +329,17 @@ img.ph{background:linear-gradient(135deg,#141922,#0a0c10)}
 #m5 .credit{bottom:16px;left:16px}
 </style>
 <section id="m5">
-  <div class="bg"><img class="ph" loading="lazy" src="img/m5_studio.jpg" alt="BMW M5 G90"></div>
+  <div class="bg"><img class="ph" loading="lazy" src="img/m5_m.jpg" alt="BMW M5 G90 من الخلف"></div>
   <div class="wrap copy pad">
     <span class="eyebrow rv">قمة الفئة</span>
     <div class="rv"><span class="m">M5</span></div>
     <p class="lead rv">الجيل السابع من M5 (G90) أصبح هجيناً قابلاً للشحن لأول مرة: محرك V8 سعة ٤٫٤ لتر مع محرك كهربائي.</p>
     <div class="stats rv"><div><b class="num">727</b><span>حصاناً</span></div><div><b class="num">1000</b><span>نيوتن·متر</span></div><div><b class="num">3.5s</b><span>من ٠ إلى ١٠٠ كم/س</span></div></div>
+    <div class="eng rv"><button id="start" type="button"><i></i><span>شغّل المحرك</span></button>
+      <svg class="tach" viewBox="0 0 220 130" aria-hidden="true"><path d="M20 120 A90 90 0 0 1 200 120" fill="none" stroke="#ffffff22" stroke-width="10" stroke-linecap="round"/><path id="tarc" d="M20 120 A90 90 0 0 1 200 120" fill="none" stroke="url(#tg)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/><defs><linearGradient id="tg"><stop offset="0" stop-color="#1c69d4"/><stop offset=".75" stop-color="#5fb4ff"/><stop offset="1" stop-color="#e0262b"/></linearGradient></defs><g id="tticks"></g><line id="tn" x1="110" y1="120" x2="110" y2="42" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="120" r="7" fill="#fff"/><text x="110" y="104" text-anchor="middle" fill="#8c97a8" font-size="10" font-family="Inter Tight">x1000 rpm</text></svg>
+      <span class="note">محاكاة صوتية وبصرية، والأصوات مركّبة.</span></div>
   </div>
-  <span class="credit">Photo: Alexandre Prevot · CC BY-SA 2.0 · edited</span>
+  <span class="credit">Photo: Damian B Oh · CC BY-SA 4.0 · edited</span>
 </section>
 
 <!-- ===== SAUDI ===== -->
@@ -344,7 +400,7 @@ footer ul{margin:0;padding:0 18px 0 0}
   <h4>المصادر</h4>
   <p><a href="https://en.wikipedia.org/wiki/BMW_5_Series" target="_blank" rel="noopener">Wikipedia · BMW 5 Series</a> · <a href="https://en.wikipedia.org/wiki/BMW_5_Series_(G60)" target="_blank" rel="noopener">Wikipedia · G60</a> · <a href="https://www.press.bmwgroup.com/usa/article/detail/T0418778EN_US/the-all-new-2024-bmw-5-series" target="_blank" rel="noopener">BMW Group PressClub · 5 Series (2023)</a> · <a href="https://press.bmwgroup.com/global/article/attachment/T0416261EN/587398" target="_blank" rel="noopener">BMW Group PressClub · i5</a> · <a href="https://www.press.bmwgroup.com/global/article/detail/T0443252EN/the-all-new-bmw-m5" target="_blank" rel="noopener">BMW Group PressClub · M5 (2024)</a> · <a href="https://www.bmw.co.uk/content/bmw/marketGB/bmw_co_uk/en/all-models/bmw-5-series-overview.html" target="_blank" rel="noopener">BMW UK · 5 Series history</a> · <a href="https://www.classicandsportscar.com/node/52314" target="_blank" rel="noopener">Classic &amp; Sports Car</a> · <a href="https://www.carscoops.com/2023/05/8-generations-of-bmw-5-series-which-one-did-it-best/" target="_blank" rel="noopener">Carscoops</a> · <a href="https://www.rac.co.uk/drive/car-reviews/bmw/5-series/5-series/" target="_blank" rel="noopener">RAC</a> · <a href="https://ksa.carswitch.com/en/saudi/new-cars/bmw/5-series" target="_blank" rel="noopener">CarSwitch KSA</a></p>
   <h4>الصور (Wikimedia Commons)</h4>
-  <p>صور الواجهة وقسم الجيل الحالي وM5 معدّلة: أُزيلت خلفيتها الأصلية ووُضعت السيارة على خلفية استوديو، وأُخفيت لوحات الأرقام. والصور المعدّلة متاحة بنفس رخصة الصورة الأصلية.</p>
+  <p>صور الواجهة وجولة M5 وقسم M5 معدّلة: أُزيلت خلفيتها الأصلية ووُضعت السيارة على خلفية استوديو، وأُخفيت لوحات الأرقام. والصور المعدّلة متاحة بنفس رخصة الصورة الأصلية (CC BY-SA 4.0).</p>
   <ul id="credits"></ul>
 </div></footer>
 
@@ -376,6 +432,28 @@ footer.light{color:#666;border-color:#e3e3e3}footer.light .disc{color:#333}foote
 img[data-k]{opacity:0;transition:opacity .8s}img[data-k].ok{opacity:1}
 #hero .shade{background:linear-gradient(0deg,#050609 2%,#0000 25%)}
 </style>
+<style>
+#hero .glow{position:absolute;left:0;top:14%;width:72%;height:80%;color:#1c69d4;background:radial-gradient(closest-side,currentColor,#0000);opacity:.42;filter:blur(30px);transition:color 1.2s}
+#hero .floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#0000,#000 85%)}
+#hero .car{position:absolute;left:-1%;bottom:7%;width:min(74vw,1300px);transition:transform .25s ease-out,filter 1.2s;filter:drop-shadow(0 -6px 30px #1c69d455)}
+.lights{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+.lights span{font:600 13px var(--a);color:#c3ccd8;margin-inline-end:6px}
+.lights button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #050609,0 0 0 3px #ffffff40;transition:transform .3s}
+.lights button:hover{transform:scale(1.15)}
+.lights button[aria-pressed=true]{box-shadow:0 0 0 2px #050609,0 0 0 4px #fff,0 0 22px var(--c)}
+.eng{display:flex;align-items:center;gap:26px;margin-top:34px;flex-wrap:wrap}
+#start{all:unset;cursor:pointer;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 14px/1.3 var(--a);color:#fff;background:radial-gradient(circle at 50% 35%,#2a2f38,#0b0d11);border:2px solid #ffffff30;box-shadow:inset 0 2px 10px #ffffff14,0 0 0 6px #ffffff08;transition:box-shadow .4s,transform .2s}
+#start i{display:block;width:14px;height:14px;border-radius:50%;background:#e0262b;margin:0 auto 6px;box-shadow:0 0 10px #e0262b}
+#start:hover{box-shadow:inset 0 2px 10px #ffffff14,0 0 0 6px #1c69d455}
+#start:active{transform:scale(.95)}
+#start.on i{background:#4cd964;box-shadow:0 0 14px #4cd964}
+.tach{width:260px;height:auto}
+.eng .note{font:500 12px var(--a);color:#8c97a8}
+.speedo{display:flex;align-items:center;gap:10px}.sg{width:120px;height:auto}
+body.shake{animation:shk .5s linear}
+@keyframes shk{10%,30%,50%,70%,90%{transform:translate(-2px,1px)}20%,40%,60%,80%{transform:translate(2px,-1px)}}
+@media(max-width:820px){#hero .car{width:120vw;left:-12%;bottom:34%}#hero .glow{width:100%}}
+</style>
 <script>
 (()=>{
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -386,8 +464,12 @@ let mx=innerWidth/2,my=innerHeight/2;addEventListener('pointermove',e=>{mx=e.cli
 
 /* ---------- photo credits (all Wikimedia Commons, free licences) ---------- */
 const PH={
- hero:['BMW_G60_520i_1X7A2443.jpg','Alexander-93','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
- m5:['BMW_M5_G90_(54413150202).jpg','Alexandre Prevot','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
+ hero:['BMW_G90_M5_First_Edition_Frozen_Deep_Grey_(14).jpg','Damian B Oh','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
+ w1:['BMW_G90_M5_First_Edition_Frozen_Deep_Grey_(16).jpg','Damian B Oh','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
+ w3:['BMW_G90_M5_First_Edition_Frozen_Deep_Grey_(15).jpg','Damian B Oh','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
+ m5:['BMW_G90_M5_First_Edition_Frozen_Deep_Grey_(17).jpg','Damian B Oh','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
+ nt:['BMW_G90_M5_First_Edition_Frozen_Deep_Grey_(9).jpg','Damian B Oh','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
+ dt:['BMW_G90_M5_First_Edition_Frozen_Deep_Grey_(10).jpg','Damian B Oh','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
  e12:['1974_BMW_520_(E12).jpg','Rutger van der Maar','CC BY 2.0','https://creativecommons.org/licenses/by/2.0/'],
  e28:['1983_BMW_528i_(E28)_sedan_(24951304354).jpg','Jeremy (jeremyg3030)','CC BY 2.0','https://creativecommons.org/licenses/by/2.0/'],
  e34:['BMW_E34_M5_Sedan_03.jpg','Ernesto Andrade','CC BY 2.0','https://creativecommons.org/licenses/by/2.0/'],
@@ -395,7 +477,7 @@ const PH={
  e60:['BMW_525i_E60_Sedan.jpg','Fletcher6','CC BY 3.0','https://creativecommons.org/licenses/by/3.0/'],
  f10:['BMW_520d_(F10)_–_Frontansicht,_12._Juni_2011,_Düsseldorf.jpg','M 93','CC BY-SA 3.0 DE','https://creativecommons.org/licenses/by-sa/3.0/de/'],
  g30:['BMW_G30_530i_xDrive_M_Sport_Carbon_Black_(10).jpg','Damian B Oh','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
- g60:['BMW_G60_520i_1X7A2443.jpg','Alexander-93','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/']};
+ g60:['BMW_G60_530i_xDrive_Black_Sapphire_Metallic_(4).jpg','Damian B Oh','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/']};
 const seen=new Set();$('#credits').innerHTML=Object.values(PH).filter(p=>!seen.has(p[0])&&seen.add(p[0])).map(([f,a,l,u])=>`<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${f.replace(/_/g,' ')}</a> · ${a} · ${u?`<a href="${u}" target="_blank" rel="noopener">${l}</a>`:l}</li>`).join('');
 
 /* ---------- generations ---------- */
@@ -446,7 +528,7 @@ go.onclick=()=>{go.disabled=true;lanes.forEach(l=>{l.classList.remove('win');l.q
   lanes.forEach((l,i)=>{const tt=R[i][1],k=Math.min(1,s/tt),run=l.querySelector('.run'),w=run.clientWidth,x=k*k*w;
    l.querySelector('.car').style.left=x+'px';l.querySelector('.trail').style.width=Math.max(0,x-10)+'px';
    top=Math.max(top,k*100);if(k>=1&&!l.querySelector('.t').classList.contains('on')){l.querySelector('.t').classList.add('on');if(i===0)l.classList.add('win')}});
-  kmh.textContent=Math.round(top);clk.textContent=Math.min(s,T).toFixed(2)+'s';
+  kmh.textContent=Math.round(top);{const k=top/100,a=Math.PI*(1-k);$('#sn').setAttribute('x2',60+Math.cos(a)*42);$('#sn').setAttribute('y2',64-Math.sin(a)*42);$('#sarc').setAttribute('stroke-dasharray',(k*100)+' 100')}clk.textContent=Math.min(s,T).toFixed(2)+'s';
   if(s<T+.05)requestAnimationFrame(f);else{go.disabled=false;go.textContent='أعد السباق'}})(t0)};
 
 /* ---------- i5 charging demo: 10→80% in ~30 min, shown at 1 min = 0.1 s ---------- */
@@ -468,12 +550,46 @@ chg.onclick=()=>{chg.disabled=true;window.__snd&&__snd.charge();const t0=perform
    if(k===a){sc++;qf.textContent='صحيح! '+ex}else qf.textContent='ليست هذه. '+ex;nx.textContent=i<Q.length-1?'التالي':'اعرض النتيجة';nx.hidden=false};QO.appendChild(b)})}
  nx.onclick=()=>{if(i>=Q.length){i=0;sc=0}else i++;show()};show()}
 
+
+/* ---------- hero: studio light colour + parallax ---------- */
+const glow=$('#glow'),hcar=$('#hcar');
+$$('.lights button').forEach(b=>b.onclick=()=>{$$('.lights button').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=getComputedStyle(b).getPropertyValue('--c').trim();glow.style.color=c;hcar.style.filter=`drop-shadow(0 -6px 30px ${c}66)`});
+$('#hero').addEventListener('pointermove',e=>{const r=$('#hero').getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;hcar.style.transform=`translate(${dx*-18}px,${dy*-8}px) scale(1.01)`});
+$('#hero').addEventListener('pointerleave',()=>hcar.style.transform='');
+
+/* ---------- walkaround: drag between four angles ---------- */
+{const box=$('#walkbox'),ims=[...box.querySelectorAll('img')],btn=$$('#wbar button'),N=ims.length;let pos=1,tgt=1,drag=null;
+ const paint=()=>{ims.forEach((im,i)=>{const d=pos-i,o=Math.max(0,1-Math.abs(d));im.style.opacity=o;im.style.transform=`translateX(${d*60}px) scale(${1-Math.abs(d)*.04})`});btn.forEach((b,i)=>b.classList.toggle('on',Math.round(pos)===i))};
+ (function L(){if(!drag){pos+=(tgt-pos)*.12}paint();requestAnimationFrame(L)})();
+ box.addEventListener('pointerdown',e=>{drag={x:e.clientX,p:pos};box.setPointerCapture(e.pointerId);box.querySelector('.whint').style.opacity=0});
+ box.addEventListener('pointermove',e=>{if(!drag)return;pos=Math.max(0,Math.min(N-1,drag.p+(e.clientX-drag.x)/(box.clientWidth/3.2)))});
+ const up=()=>{if(!drag)return;drag=null;tgt=Math.round(pos)};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+ btn.forEach((b,i)=>b.onclick=()=>{tgt=i})}
+
+/* ---------- before/after compare ---------- */
+{const c=$('#cmp');let on=false;const set=x=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',Math.max(0,Math.min(100,(x-r.left)/r.width*100))+'%')};
+ c.addEventListener('pointerdown',e=>{on=true;c.setPointerCapture(e.pointerId);set(e.clientX)});c.addEventListener('pointermove',e=>{if(on)set(e.clientX)});c.addEventListener('pointerup',()=>on=false)}
+
+/* ---------- night torch ---------- */
+{const n=$('#night');n.addEventListener('pointermove',e=>{const r=n.getBoundingClientRect();n.style.setProperty('--x',(e.clientX-r.left)+'px');n.style.setProperty('--y',(e.clientY-r.top)+'px')})}
+
+/* ---------- engine start: tach sweep + shake + rumble ---------- */
+{const tn=$('#tn'),ta=$('#tarc'),tk=$('#tticks'),st=$('#start');
+ for(let i=0;i<=8;i++){const a=Math.PI*(1-i/8),x=110+Math.cos(a)*76,y=120-Math.sin(a)*76;tk.insertAdjacentHTML('beforeend',`<text x="${x}" y="${y+4}" text-anchor="middle" fill="${i>=7?'#e0262b':'#c3ccd8'}" font-size="11" font-family="Inter Tight" font-weight="700">${i}</text>`)}
+ const setR=r=>{const k=Math.min(1,r/8),a=Math.PI*(1-k);tn.setAttribute('x2',110+Math.cos(a)*78);tn.setAttribute('y2',120-Math.sin(a)*78);ta.setAttribute('stroke-dasharray',(k*100)+' 100')};setR(0);
+ let running=false;
+ st.onclick=()=>{if(running)return;running=true;st.classList.add('on');st.querySelector('span').textContent='يعمل';document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');
+  if(!__snd.isOn())$('#snd').click();__snd.start();
+  const keys=[[0,0],[250,2.6],[700,6.9],[1300,1.4],[1900,5.2],[2500,0.9]],t0=performance.now();
+  (function f(t){const e=t-t0;let r=.9;for(let i=1;i<keys.length;i++){if(e<keys[i][0]){const[a0,r0]=keys[i-1],[a1,r1]=keys[i],k=(e-a0)/(a1-a0),s=k*k*(3-2*k);r=r0+(r1-r0)*s;break}}
+   setR(r+(e>2500?Math.sin(e/60)*.05:0));if(e<2600)requestAnimationFrame(f);else{running=false;st.querySelector('span').textContent='شغّل المحرك';st.classList.remove('on');setR(0)}})(t0)}}
+
 /* ---------- synthesized sound (off by default) ---------- */
 window.__snd=(()=>{let ctx,on=false,M;
  const init=()=>{ctx=new(window.AudioContext||window.webkitAudioContext)();M=ctx.createGain();M.gain.value=.4;M.connect(ctx.destination)};
  const eng=(f0,f1,dur,type='sawtooth',vol=.12)=>{if(!on)return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(600,t);lp.frequency.linearRampToValueAtTime(2400,t+dur);o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.08);g.gain.setValueAtTime(vol,t+dur-.15);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(lp).connect(g).connect(M);o.start(t);o.stop(t+dur+.05)};
  return{toggle(){if(!ctx)init();on=!on;if(on)ctx.resume();return on},
-  rev(k){eng(60,90+260*k,.7)},launch(){eng(70,420,3.6,'sawtooth',.1);eng(140,840,3.6,'square',.03)},charge(){eng(300,1800,3,'sine',.05)}}})();
+  isOn(){return on},start(){eng(45,140,.5,'sawtooth',.16);setTimeout(()=>eng(60,330,.6,'sawtooth',.14),300);setTimeout(()=>eng(55,260,.6,'sawtooth',.12),1250);setTimeout(()=>eng(50,70,1.4,'sawtooth',.08),1900)},rev(k){eng(60,90+260*k,.7)},launch(){eng(70,420,3.6,'sawtooth',.1);eng(140,840,3.6,'square',.03)},charge(){eng(300,1800,3,'sine',.05)}}})();
 $('#snd').onclick=e=>{const on=__snd.toggle(),b=e.currentTarget;b.setAttribute('aria-pressed',on);b.textContent=on?'إيقاف الصوت':'تشغيل الصوت';if(on)__snd.rev(.6)};
 
 /* ---------- light streaks background ---------- */
@@ -488,7 +604,7 @@ let speed=1,lastY=scrollY;
 
 /* ---------- hero light + parallax, progress, reveal ---------- */
 const hero=$('#hero'),himg=$('#hero .img img'),sw=$('#hero .sweep'),prog=$('#prog'),pars=$$('[data-par] img');
-function onScroll(){const y=scrollY;himg.style.transform=`scale(1.04) translateY(${y*.18}px)`;prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';genScroll();
+function onScroll(){const y=scrollY;prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';genScroll();
  pars.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`scale(1.1) translateY(${k*-30}px)`})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();sw.style.setProperty('--lx',(e.clientX-r.left)/r.width*100+'%');sw.style.setProperty('--ly',(e.clientY-r.top)/r.height*100+'%')});
